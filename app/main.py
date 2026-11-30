@@ -11,7 +11,7 @@ from app.routers.applications import router as applications_router
 from app.routers.users import router as users_router
 from app.routers.projects import router as projects_router
 
-#TODO: Документ-строки, абстракция, сложный обработчик ошибок, tsvector, tsquery, gin
+#TODO: Документ-строки, абстракция, сложный обработчик ошибок, tsvector, tsquery, gin, commit -> begin
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
