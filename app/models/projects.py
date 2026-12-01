@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey
+from sqlalchemy import ForeignKey, Index, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from typing import TYPE_CHECKING
 from app.models.base import Base
@@ -53,4 +53,12 @@ class ProjectsOrm(Base):
         cascade='all, delete-orphan',
         foreign_keys='ReviewsOrm.project_id',
         back_populates='reviewee_project'
+    )
+
+    __table_args__ = (
+        Index(
+            'project_skills_idx',
+            func.to_tsvector('english', skills),
+            postgresql_using='gin'
+        ),
     )
