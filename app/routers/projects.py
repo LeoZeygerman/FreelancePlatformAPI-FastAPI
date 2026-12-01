@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query
 from app.database import SessionDep
 from app.schemas.projects import CreateProject, ResponseProject, ResponseProjectShort, UpdateProject, ResponseProjectWithApplicationCount
 from app.schemas.reviews import CreateReview
-from app.services.projects import add_mark, create_project, delete_project, get_all_projects, get_best_paid_projects, get_project_with_relations, get_projects_by_applications, update_project, add_developer_in_project
+from app.services.projects import add_mark, create_project, delete_project, get_all_projects, get_best_paid_projects, get_project_with_relations, get_projects_by_applications, get_projects_by_keywords, update_project, add_developer_in_project
 
 
 router = APIRouter(prefix='/project', tags=['Проекты'])
@@ -33,6 +33,9 @@ async def get_all_projects_router(session: SessionDep):
 
 
 @router.get('/by-keywords', summary='Получить проекты по ключевым словам', response_model=list[ResponseProjectShort])
+async def get_projects_by_keywords_router(session: SessionDep, keywords: str=Query(min_length=3, max_length=150), limit: int=Query(ge=1, default=10, le=50)):
+    projects = await get_projects_by_keywords(session, keywords, limit)
+    return projects
 
 
 @router.get('/by-paid', summary='Получить самые высокооплачиваемые проекты', response_model=list[ResponseProjectShort])
