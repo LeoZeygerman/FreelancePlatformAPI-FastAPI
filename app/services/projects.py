@@ -41,7 +41,7 @@ async def get_project_with_relations(session: AsyncSession, project_id: int) -> 
 
 
 async def get_projects_by_keywords(session: AsyncSession, keywords: str) -> list[ProjectsOrm]:
-    query = await session.execute(
+    query = await session.scalars(
         select(ProjectsOrm)
         .where(
             func.to_tsvector(
@@ -56,7 +56,7 @@ async def get_projects_by_keywords(session: AsyncSession, keywords: str) -> list
         )
     )
 
-    projects = query.mappings().all()
+    projects = query.all()
     if len(projects) == 0:
         raise NotFoundError('Проекты не найдены!')
     return projects
