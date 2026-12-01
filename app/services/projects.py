@@ -40,7 +40,26 @@ async def get_project_with_relations(session: AsyncSession, project_id: int) -> 
     return project
 
 
+async def get_projects_by_keywords(session: AsyncSession, keywords: str) -> list[ProjectsOrm]:
+    query = await session.execute(
+        select(ProjectsOrm)
+        .where(
+            func.to_tsvector(
+                'english',
+                ProjectsOrm.skills
+            ).bool_op("@@")(
+                func.plainto_tsquery(
+                    "english",
+                    keywords
+                )
+            )
+        )
+    )
 
+    projects = query.mappings().all()
+    if len(projects) == 0:
+        raise NotFoundError('Проекты не найдены!')
+    return projects
 
 
 async def get_best_paid_projects(session: AsyncSession, limit: int) -> list[ProjectsOrm]:
