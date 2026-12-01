@@ -1,1 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local environment variables
 .env
+.env.*
+!.env.example
+
+# Pytest
+.pytest_cache/
