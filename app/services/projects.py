@@ -40,6 +40,9 @@ async def get_project_with_relations(session: AsyncSession, project_id: int) -> 
     return project
 
 
+
+
+
 async def get_best_paid_projects(session: AsyncSession, limit: int) -> list[ProjectsOrm]:
     """
     Retrieve projects with the highest budgets.

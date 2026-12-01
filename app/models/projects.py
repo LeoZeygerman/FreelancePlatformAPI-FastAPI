@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, Index, func
+from sqlalchemy import ForeignKey, Index, func, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from typing import TYPE_CHECKING
 from app.models.base import Base
@@ -58,7 +58,7 @@ class ProjectsOrm(Base):
     __table_args__ = (
         Index(
             'project_skills_idx',
-            func.to_tsvector('english', skills),
+            func.to_tsvector(text("'english'"), skills),
             postgresql_using='gin'
         ),
     )
