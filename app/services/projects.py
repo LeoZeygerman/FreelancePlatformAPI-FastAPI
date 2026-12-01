@@ -40,7 +40,7 @@ async def get_project_with_relations(session: AsyncSession, project_id: int) -> 
     return project
 
 
-async def get_projects_by_keywords(session: AsyncSession, keywords: str) -> list[ProjectsOrm]:
+async def get_projects_by_keywords(session: AsyncSession, keywords: str, limit: int) -> list[ProjectsOrm]:
     query = await session.scalars(
         select(ProjectsOrm)
         .where(
@@ -54,6 +54,7 @@ async def get_projects_by_keywords(session: AsyncSession, keywords: str) -> list
                 )
             )
         )
+        .limit(limit)
     )
 
     projects = query.all()

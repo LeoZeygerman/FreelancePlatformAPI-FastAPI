@@ -20,6 +20,7 @@ class CreateTaskForProject(BaseModel):
 class CreateProject(BaseModel):
     title: str = Field(max_length=50)
     description: str = Field(max_length=150)
+    skills: str = Field(max_length=150)
     budget: float = Field(gt=0)
     customer_id: int
     project_task: list[CreateTaskForProject]
@@ -45,6 +46,7 @@ class ResponseProject(BaseModel):
     id: int
     title: str
     description: str
+    skills: str
     budget: float
     customer: ResponseUserForProject
     developer: ResponseUserForProject | None = None
@@ -58,6 +60,7 @@ class ResponseProjectShort(BaseModel):
     id: int
     title: str
     description: str
+    skills: str
     budget: float
     status: bool
 
@@ -71,5 +74,6 @@ class ResponseProjectWithApplicationCount(BaseModel):
 class UpdateProject(BaseModel):
     title: str | None = None
     description: str | None = None
+    skills: str | None = None
     budget: float | None = None
     status: bool | None = None
