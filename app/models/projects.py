@@ -17,6 +17,7 @@ class ProjectsOrm(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str]
     description: Mapped[str]
+    skills: Mapped[str | None] = mapped_column(default=None)
     budget: Mapped[int]
     customer_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
     developer_id: Mapped[int | None] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), nullable=True)
